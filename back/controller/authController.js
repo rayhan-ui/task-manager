@@ -1,6 +1,6 @@
 const bcrypt = require('bcryptjs')
 const jwt = require('jsonwebtoken')
-const User = require('../model/model')
+const {User} = require('../model/model')
 
 const generateToken = (id) =>{
     return jwt.sign({id}, process.env.JWT_SECRET,{expiresIn: '7d'})
@@ -51,11 +51,11 @@ const loginUser = async(req, res) =>{
         }
         res.status(401).json({message:'invalid email or password'})
     }catch(err){
-        res.stauts(500).json({message: err.message})
+        res.status(500).json({message: err.message})
     }
 }
 
-const getMe = async(res, res) =>{
+const getMe = async(req, res) =>{
     res.json(req.user)
 }
 

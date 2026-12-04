@@ -1,9 +1,9 @@
 const jwt = require('jsonwebtoken')
-const User = require('../model/model')
+const {User} = require('../model/model')
 const protect = async(req, res, next) => {
     let token
 
-    if(req.headers.authentication && req.headers.authorization.startsWith('Bearer')){
+    if(req.headers.authorization && req.headers.authorization.startsWith('Bearer')){
         try{
             token = req.headers.authorization.split(' ')[1]
             const decoded = jwt.verify(token, process.env.JWT_SECRET)
