@@ -1,6 +1,6 @@
 const bcrypt = require('bcryptjs')
 const jwt = require('jsonwebtoken')
-const {User} = require('../model/model')
+const User = require('../model/user')
 
 const generateToken = (id) =>{
     return jwt.sign({id}, process.env.JWT_SECRET,{expiresIn: '7d'})
