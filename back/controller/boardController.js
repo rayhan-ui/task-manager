@@ -1,6 +1,6 @@
-import Board from '../model/board'
+const Board  = require ('../model/board')
 
-export const createBoard = async(req, res, next) =>{
+const createBoard = async(req, res, next) =>{
     try{
         const {name} = req.body
         if (!name || typeof name !== "string" || !name.trim()){
@@ -12,21 +12,21 @@ export const createBoard = async(req, res, next) =>{
         
         const board = await Board.create({
             name: name.trim(),
-            owner: req.user._id
+            user: req.user._id
         })
 
         return res.status(201).json({
             success: true,
-            date: board
+            data: board
         })
     }catch(err){
-        next(error)
+        next(err)
     }
 }
 
-export const getMyBoards = async(req, res, next) =>{
+const getMyBoards = async(req, res, next) =>{
     try{
-        const boards = (await Board.find({owner: req.user._id})).toSorted({createdAt: -1})
+        const boards = await Board.find({user: req.user._id}).sort({createdAt: -1})
         return res.status(200).json({
             success: true, 
             count: boards.length,
@@ -37,11 +37,11 @@ export const getMyBoards = async(req, res, next) =>{
     }
 }
 
-export const deleteBoard = async(req, res, next) => {
+const deleteBoard = async(req, res, next) => {
     try{
-        const baord = await Board.findOneAndDelete({
+        const board = await Board.findOneAndDelete({
             _id: req.params.id,
-            owner: req.user._id
+            user: req.user._id
         })
         if(!board){
             return res.status(404).json({
@@ -49,19 +49,21 @@ export const deleteBoard = async(req, res, next) => {
                 message:"board not found"
             })
         }
-        return res.stauts(200).json({
+        return res.status(200).json({
             success: true,
             message: "board deleted successfully",
             data:{id: board._id}
         })
     }catch(err){
-        if(error.name === "castError"){
-            return res.staus(404).json({
+        if(err.name === "CastError"){
+            return res.status(404).json({
                 success: false,
                 message: "board not found"
             })
         }
-        next(error)
+        next(err)
     }
 
 }
+
+module.exports = {createBoard, getMyBoards, deleteBoard}

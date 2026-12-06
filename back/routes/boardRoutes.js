@@ -1,18 +1,18 @@
-import express from "express"
-import {protect} from '../middleware/authMiddleware'
+const express = require ("express")
+const  {protect} =  require('../middleware/authMiddleware')
 
-import{
+const {
     createBoard,
     getMyBoards,
     deleteBoard
-} from '../controller/boardController'
+}  = require ('../controller/boardController')
 
-const route = express.Router()
+const router = express.Router()
 
 router.use(protect)
 
 router.post('/', createBoard)
 router.get('/', getMyBoards)
-router.delete('/', deleteBoard)
+router.delete('/:id', deleteBoard)
 
-export default router
+module.exports = router
