@@ -24,6 +24,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/boards', boardRoutes);
 app.use('/api/boards/:boardId/lists', listRoutes);
 app.use('/api/lists/:listId/cards', cardRoutes);
+app.use('/api/lists', listRoutes);
 app.use('/api/cards', cardRoutes);
 
 app.use((req, res) => {

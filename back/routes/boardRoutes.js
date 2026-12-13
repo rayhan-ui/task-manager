@@ -1,18 +1,17 @@
-const express = require ("express")
-const  {protect} =  require('../middleware/authMiddleware')
-
+const express = require('express');
+const { protect } = require('../middleware/authMiddleware');
 const {
-    createBoard,
-    getMyBoards,
-    deleteBoard
-}  = require ('../controller/boardController')
+  createBoard,
+  getMyBoards,
+  deleteBoard,
+} = require('../controllers/boardController');
 
-const router = express.Router()
+const router = express.Router();
 
-router.use(protect)
+router.use(protect);
 
-router.post('/', createBoard)
-router.get('/', getMyBoards)
-router.delete('/:id', deleteBoard)
+router.post('/', createBoard);
+router.get('/', getMyBoards);
+router.delete('/:id', deleteBoard);
 
-module.exports = router
+module.exports = router;
