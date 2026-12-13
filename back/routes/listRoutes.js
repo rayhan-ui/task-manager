@@ -4,7 +4,7 @@ const {
   createList,
   getListsByBoard,
   deleteList,
-} = require('../controllers/listController');
+} = require('../controller/listController');
 
 const router = express.Router({ mergeParams: true });
 

@@ -4,7 +4,7 @@ const {
   createBoard,
   getMyBoards,
   deleteBoard,
-} = require('../controllers/boardController');
+} = require('../controller/boardController');
 
 const router = express.Router();
 

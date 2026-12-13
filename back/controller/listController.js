@@ -1,5 +1,5 @@
-const List = require('../models/List');
-const Card = require('../models/Card');
+const List = require('../model/list');
+const Card = require('../model/card');
 const { verifyBoardOwnership } = require('./boardController');
 
 // POST /api/boards/:boardId/lists
