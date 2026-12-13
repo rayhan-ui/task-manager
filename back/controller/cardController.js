@@ -1,6 +1,6 @@
-const Board = require('../models/Board');
-const List = require('../models/List');
-const Card = require('../models/Card');
+const Board = require('../model/board');
+const List = require('../model/list');
+const Card = require('../model/card');
 
 const verifyListOwnership = async (listId, userId) => {
   const list = await List.findById(listId);
