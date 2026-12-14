@@ -6,7 +6,7 @@ const listSchema = new mongoose.Schema({
         ref: 'Board',
         required: true
     },
-    name:{
+    title:{
         type: String, 
         required: true
     },

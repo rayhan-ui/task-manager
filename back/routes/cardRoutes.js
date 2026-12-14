@@ -6,7 +6,7 @@ const {
   updateCard,
   moveCard,
   deleteCard,
-} = require('../controllers/cardController');
+} = require('../controller/cardController');
 
 const router = express.Router({ mergeParams: true });
 

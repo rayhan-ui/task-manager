@@ -10,7 +10,7 @@ const verifyListOwnership = async (listId, userId) => {
 
   const board = await Board.findOne({
     _id: list.board,
-    owner: userId,
+    user: userId,
   });
 
   if (!board) {
