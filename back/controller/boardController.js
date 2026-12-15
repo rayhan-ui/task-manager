@@ -18,17 +18,17 @@ const verifyBoardOwnership = async (boardId, userId) => {
 // POST /api/boards
 const createBoard = async (req, res, next) => {
   try {
-    const { name } = req.body;
+    const { title } = req.body;
 
-    if (!name || typeof name !== 'string' || !name.trim()) {
+    if (!title || typeof title !== 'string' || !title.trim()) {
       return res.status(400).json({
         success: false,
-        message: 'board name is required',
+        message: 'board title is required',
       });
     }
 
     const board = await Board.create({
-      name: name.trim(),
+      title: title.trim(),
       user: req.user._id,
     });
 
@@ -61,10 +61,7 @@ const getMyBoards = async (req, res, next) => {
 // DELETE /api/boards/:id
 const deleteBoard = async (req, res, next) => {
   try {
-    const board = await Board.findOne({
-      _id: req.params.id,
-      user: req.user._id,
-    });
+    const board = await verifyBoardOwnership(req.params.id, req.user._id);
 
     if (!board) {
       return res.status(404).json({
